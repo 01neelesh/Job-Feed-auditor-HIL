@@ -1,0 +1,11 @@
+job_id,title,company,salary,experience,description,apply_url,source
+JOB-001,Android Developer,Nimbus Apps,10-14 LPA,2-4 years,"Build and maintain Kotlin Android applications using Jetpack Compose and REST APIs.",https://careers.nimbusapps.example.com/jobs/android-dev,LinkedIn
+JOB-002,Python Developer,DataCraft Labs,,3-5 years,"Develop backend services and data pipelines using Python and FastAPI.",https://datacraft.example.org/careers/python-dev,Indeed
+JOB-003,AI Automation Intern,FlowMind AI,15000/month,0-1 years,"Assist in building workflow automation scripts and LLM evaluation pipelines.",https://flowmind.example.ai/internships/ai-automation,Internshala
+JOB-001,Android Developer,Nimbus Apps,10-14 LPA,2-4 years,"Build and maintain Kotlin Android applications using Jetpack Compose and REST APIs.",https://careers.nimbusapps.example.com/jobs/android-dev,LinkedIn
+JOB-004,Data Entry Executive,QuickHire Solutions,25000/month,0-2 years,"Remote data entry role. Candidates must pay a refundable registration fee of Rs 1500 before onboarding.",https://quickhire.example.biz/apply,Telegram
+JOB-005,Frontend Engineer,PixelForge Studio,8-12 LPA,1-3 years,"Build responsive React and TypeScript interfaces for analytics dashboards.",not-a-valid-url,Naukri
+JOB-006,QA Automation Engineer,,6-9 LPA,2-3 years,"Write automated end-to-end test suites using Playwright and Python.",https://jobs.example.net/qa-automation,Indeed
+JOB-007,Cloud Support Engineer,SkyScale Systems,7-10 LPA,,"Monitor cloud infrastructure, troubleshoot Linux servers, and manage CI/CD alerts.",https://skyscale.example.com/careers/cloud-support,Company Site
+JOB-008,Full Stack Developer,Veridian Tech,USD 45/hr + equity (negotiable),4+ years,"Architect full-stack web applications using Python, PostgreSQL, and React.",https://veridiantech.example.io/jobs/fullstack,Wellfound
+JOB-009,Operations Associate,SwiftLogix,4.5-6 LPA,1-2 years,"Coordinate vendor onboarding, daily dispatch schedules, and SLA reporting.",https://swiftlogix.example.com/apply/ops-associate,Naukri
