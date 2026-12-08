@@ -83,6 +83,35 @@ Job-Feed-Auditor-HIL/
    .venv\Scripts\python.exe -m pytest -v
    ```
 
+## Architecture
+
+The following diagram illustrates the end-to-end job listing audit pipeline.
+
+```mermaid
+flowchart TD
+    A["Input: jobs.csv"] --> B["main.py"]
+    C[".env configuration"] --> B
+    B --> D["Ingestion"]
+    D --> E["Normalization"]
+    E --> F["Validation"]
+    F --> G["Deduplication"]
+    G --> H{"Eligibility filter"}
+    H -->|"Invalid or duplicate"| I["Skip AI"]
+    H -->|"Eligible"| J["Gemini AI classification"]
+    I --> K["Human-in-the-Loop routing"]
+    J --> K
+    J -.->|"Failure or uncertainty"| K
+    K --> L{"Review routing"}
+    L --> M["Verified"]
+    L --> N["Needs human review"]
+    L --> O["Rejected"]
+    M --> P["verified_jobs.csv"]
+    N --> Q["needs_human_review.csv"]
+    O --> R["rejected_jobs.csv"]
+    K --> S["Execution reporting"]
+    S --> T["execution_report.json"]
+```
+
 ## Eight-Stage Pipeline
 
 1. **CSV ingestion** (`src/ingestion.py`): Reads raw CSV text without type coercion and verifies required input columns.
