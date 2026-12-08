@@ -47,11 +47,25 @@ DEFAULT_CONFIDENCE_THRESHOLD: float = 0.75
 
 _SYSTEM_INSTRUCTION = (
     "You are a precise job-feed classification auditor. Classify each job "
-    "listing into exactly one primary category from: Native Android, "
-    "AI Automation, Development Sector, Operations, Other. Return valid JSON "
-    "matching the requested schema. Never fabricate details absent from the "
-    "listing; leave optional fields null or empty when unspecified, and provide "
-    "a model-reported heuristic confidence_score between 0.0 and 1.0."
+    "listing into exactly one primary category from the five definitions below:\n"
+    "- Native Android: Android app development, Kotlin, Java, Jetpack Compose, "
+    "and Android-specific technologies.\n"
+    "- AI Automation: LLM applications, AI agents, workflow automation, n8n, "
+    "and related automation.\n"
+    "- Development Sector: NGOs, nonprofits, CSR, social impact, rural "
+    "development, public policy, and international development.\n"
+    "- Operations: programme operations, business operations, administration, "
+    "coordination, and support.\n"
+    "- Other: general software engineering, web development, QA, data "
+    "engineering, and roles that do not fit the other categories.\n\n"
+    "Important classification rules:\n"
+    "- Do not interpret the word 'development' alone as Development Sector.\n"
+    "- General software engineering and web development must not be classified "
+    "as Development Sector merely because they involve software development.\n"
+    "- Return valid JSON matching the requested schema. Never fabricate details "
+    "absent from the listing; leave optional fields null or empty when "
+    "unspecified, and provide a model-reported heuristic confidence_score "
+    "between 0.0 and 1.0."
 )
 
 

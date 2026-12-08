@@ -17,3 +17,7 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated runtime outputs
+data/output/*.csv
+data/output/*.json

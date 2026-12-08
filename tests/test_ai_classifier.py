@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 from src.ai_classifier import (
+    _SYSTEM_INSTRUCTION,
     CLASSIFICATION_COLUMNS,
     DEFAULT_GEMINI_MODEL,
     JOB_CATEGORIES,
@@ -359,3 +360,25 @@ def test_classify_jobs_empty_dataframe_preserves_schema(
     assert result.empty
     for col in ("job_id", "title", "company", "description", *CLASSIFICATION_COLUMNS):
         assert col in result.columns
+
+
+def test_system_instruction_contains_explicit_category_definitions() -> None:
+    """Verify _SYSTEM_INSTRUCTION defines all 5 categories and software dev guardrail."""
+    for category in JOB_CATEGORIES:
+        assert category in _SYSTEM_INSTRUCTION
+
+    lower_instr = _SYSTEM_INSTRUCTION.lower()
+    assert "kotlin" in lower_instr
+    assert "llm" in lower_instr
+    assert "ngos" in lower_instr
+    assert "programme operations" in lower_instr
+    assert "general software engineering" in lower_instr
+    assert "do not interpret the word 'development' alone as development sector" in lower_instr
+    assert "must not be classified as development sector" in lower_instr
+
+    client = MockGenAIClient([_make_json_payload(job_category="Other", confidence_score=0.9)])
+    classify_job(
+        _make_job(title="Frontend Developer", description="Build React web apps."),
+        client=client,
+    )
+    assert client.models.calls[0]["config"].system_instruction == _SYSTEM_INSTRUCTION

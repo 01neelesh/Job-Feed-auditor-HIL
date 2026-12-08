@@ -100,6 +100,17 @@ def detect_duplicates(df: pd.DataFrame) -> pd.DataFrame:
            without a strong ID/URL match -> ``possible_duplicate``
            (``same_title_company``).
 
+    Duplicate group behaviour:
+        - The first occurrence (primary listing) keeps ``duplicate_status == "unique"``
+          and ``duplicate_of_row == None``, remaining eligible for verification.
+        - Confirmed duplicates are marked ``duplicate_status == "duplicate"`` (and
+          routed to rejected output downstream).
+        - Both the primary listing and its matched records carry the same
+          ``duplicate_group_id`` for audit traceability.
+        - ``duplicate_of_row`` holds the zero-based position of the primary record
+          in the input; a blank/null value means the record is not a duplicate of
+          an earlier row (either unique or the primary record of a group).
+
     Args:
         df: Job listings DataFrame.
 
