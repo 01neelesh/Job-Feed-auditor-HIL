@@ -1,6 +1,20 @@
-# Job-Feed-Auditor-HIL
+# JOB FEED / AUDIT PIPELINE
 
-Human-in-the-Loop (HIL) job feed auditing pipeline that ingests CSV job listings, normalizes salary and experience fields, runs deterministic validation and duplicate checks, classifies eligible roles with Gemini, and routes outputs for human review.
+<p align="center">
+  <strong>INGEST → NORMALISE → VALIDATE → CLASSIFY → REVIEW</strong>
+</p>
+
+<p align="center">
+  <code>PYTHON</code> · <code>GEMINI</code> · <code>PANDAS</code> · <code>PYTEST</code> · <code>HUMAN-IN-THE-LOOP</code>
+</p>
+
+A Python pipeline that turns inconsistent job-feed CSVs into structured, reviewable records. It combines deterministic data checks with Gemini-assisted classification, then routes listings into verified, human-review, and rejected outputs.
+
+**Design principle:** AI helps interpret ambiguous job descriptions; deterministic code handles format checks, normalization, duplicate detection, and routing. Low confidence or model failure is a reason to ask for human review—not to invent an answer.
+
+> This is a local CLI MVP. The review dashboard directory is a placeholder; there is no interactive dashboard yet.
+
+**Quick navigation:** [Setup](#getting-started-windows) · [Architecture](#architecture) · [Pipeline stages](#eight-stage-pipeline) · [Outputs](#output-files--enriched-columns) · [Safeguards](#human-in-the-loop-safeguards--duplicate-behaviour) · [Limitations](#known-limitations)
 
 ## Intended Users
 
